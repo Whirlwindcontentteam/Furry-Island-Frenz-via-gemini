@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puppy Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background-color: #fafaf9; color: #1c1917; }
+    .bg-gradient { background: linear-gradient(to bottom, #fffbeb, #ffffff); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    .header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #e5e5e5; background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); padding: 1rem 0; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center { display: flex; align-items: center; gap: 0.75rem; }
+    .nav { display: none; }
+    .nav-link { padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500; border-radius: 0.75rem; }
+    .nav-link:hover { background-color: #f5f5f5; }
+    .logo { height: 2.5rem; width: 2.5rem; background-color: #1c1917; color: white; display: flex; align-items: center; justify-content: center; font-weight: 900; border-radius: 0.75rem; }
+    .hero-section { padding: 2.5rem 0 1rem; }
+    .hero-image { aspect-ratio: 16 / 9; width: 100%; border-radius: 1.5rem; object-fit: cover; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+    .underline-accent { text-decoration-line: underline; text-decoration-color: #fbbf24; text-decoration-thickness: 8px; text-underline-offset: 4px; }
+    .button-primary { background-color: #1c1917; color: white; padding: 0.75rem 1.25rem; font-weight: 600; border-radius: 0.75rem; }
+    .button-secondary { border: 1px solid #d4d4d4; padding: 0.75rem 1.25rem; font-weight: 600; border-radius: 0.75rem; background-color: white; }
+    .section { padding: 4rem 0 1rem; }
+    .section-title { margin-bottom: 1.5rem; }
+    .section-title h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+    .section-title p { margin-top: 0.25rem; font-size: 0.875rem; color: #737373; }
+    .grid-container { display: grid; gap: 1.5rem; }
+    .grid-pups { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card { background-color: rgba(255, 255, 255, 0.7); border: 1px solid #e5e5e5; border-radius: 1rem; overflow: hidden; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition-property: box-shadow; transition-duration: 150ms; }
+    .card:hover { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .card-image { height: 12rem; width: 100%; object-fit: cover; }
+    .card-body { padding: 1rem; }
+    .card-title { font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+    .card-subtitle { font-size: 0.875rem; color: #737373; }
+    .badge { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid #e5e5e5; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 500; }
+    .list-item { border-radius: 1rem; border: 1px solid #e5e5e5; background-color: white; padding: 1.25rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .list-item-title { font-weight: 600; line-height: 1.25; }
+    .text-sm { font-size: 0.875rem; }
+    .text-muted { color: #737373; }
+    .testimonial-stars { color: #f59e0b; }
+    .form-group label { font-size: 0.875rem; font-weight: 500; }
+    .form-group input, .form-group textarea, .form-group select { margin-top: 0.25rem; width: 100%; border-radius: 0.75rem; border: 1px solid #d4d4d4; padding: 0.5rem 0.75rem; }
+    .contact-form { border-radius: 1rem; border: 1px solid #e5e5e5; background-color: white; padding: 1.5rem; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+    .footer { border-top: 1px solid #e5e5e5; background-color: rgba(255, 255, 255, 0.7); }
+    
+    /* Responsive Header Styles */
+    /* This style block hides the menu toggle button by default and shows the full nav. */
+    .menu-toggle { display: none; }
+    .nav { display: flex; align-items: center; gap: 0.25rem; }
+
+    /* Media query for smaller screens (max-width: 768px) */
+    @media (max-width: 768px) {
+      .header .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav { display: none; }
+      .menu-toggle {
+        display: block; /* Show menu toggle button on small screens */
+        font-size: 1.5rem;
+        padding: 0.5rem;
+        cursor: pointer;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient">
+  <header class="header">
+    <div class="container flex-between">
+      <div class="flex-center">
+        <div class="logo">🐾</div>
+        <div>
+          <h1 style="font-size: 1.25rem; font-weight: 800; letter-spacing: -0.05em; margin: 0; padding: 0;">Puppy Marketplace</h1>
+          <p class="text-sm text-muted">Find your new best friend</p>
+        </div>
+      </div>
+      <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav">
+        <a href="#available" class="nav-link">Available pups</a>
+        <a href="#how" class="nav-link">How it works</a>
+        <a href="#help" class="nav-link">Get help</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#info" class="nav-link">Puppy Care 101</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="grid-container" style="grid-template-columns: 1fr; gap: 2rem;">
+          <div style="text-align: center;">
+            <h2 style="font-size: 2.25rem; font-weight: 900; line-height: 1.25; margin: 0;">Meet your <span class="underline-accent">forever friend</span></h2>
+            <p style="margin-top: 0.75rem; color: #404040;">Browse adorable, responsibly raised puppies from trusted guardians. Search by breed or name, explore profiles, and submit an inquiry in minutes.</p>
+            <div style="margin-top: 1.25rem; display: flex; justify-content: center; gap: 0.75rem;">
+              <a href="#available" class="button-primary">Explore available pups</a>
+              <a href="#how" class="button-secondary">How it works</a>
+            </div>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1548191265-cc70d3d45ba1?q=80&w=1600&auto=format&fit=crop" alt="Happy puppies" class="hero-image" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="available" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Available pups</h2>
+          <p>Search by breed or name to find your match</p>
+        </div>
+        <div class="grid-container grid-pups">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1600&auto=format&fit=crop" alt="Marley the Labrador Retriever" class="card-image" />
+            <div class="card-body">
+              <div class="flex-between">
+                <div>
+                  <h3 class="card-title">Marley</h3>
+                  <p class="card-subtitle">Labrador Retriever</p>
+                </div>
+                <span class="badge">Male</span>
+              </div>
+              <div class="flex-between text-sm" style="margin-top: 0.75rem;">
+                <span style="font-weight: 500;">12 wks</span>
+                <span class="text-muted">Kingston, JM</span>
+                <span style="font-weight: 600;">$850</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?q=80&w=1600&auto=format&fit=crop" alt="Zuri the German Shepherd" class="card-image" />
+            <div class="card-body">
+              <div class="flex-between">
+                <div>
+                  <h3 class="card-title">Zuri</h3>
+                  <p class="card-subtitle">German Shepherd</p>
+                </div>
+                <span class="badge">Female</span>
+              </div>
+              <div class="flex-between text-sm" style="margin-top: 0.75rem;">
+                <span style="font-weight: 500;">10 wks</span>
+                <span class="text-muted">Montego Bay, JM</span>
+                <span style="font-weight: 600;">$1200</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?q=80&w=1600&auto=format&fit=crop" alt="Kobe the Golden Retriever" class="card-image" />
+            <div class="card-body">
+              <div class="flex-between">
+                <div>
+                  <h3 class="card-title">Kobe</h3>
+                  <p class="card-subtitle">Golden Retriever</p>
+                </div>
+                <span class="badge">Male</span>
+              </div>
+              <div class="flex-between text-sm" style="margin-top: 0.75rem;">
+                <span style="font-weight: 500;">9 wks</span>
+                <span class="text-muted">Kingston, JM</span>
+                <span style="font-weight: 600;">$1100</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1600&auto=format&fit=crop" alt="Nala the French Bulldog" class="card-image" />
+            <div class="card-body">
+              <div class="flex-between">
+                <div>
+                  <h3 class="card-title">Nala</h3>
+                  <p class="card-subtitle">French Bulldog</p>
+                </div>
+                <span class="badge">Female</span>
+              </div>
+              <div class="flex-between text-sm" style="margin-top: 0.75rem;">
+                <span style="font-weight: 500;">13 wks</span>
+                <span class="text-muted">Ocho Rios, JM</span>
+                <span style="font-weight: 600;">$2200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>How it works</h2>
+          <p>Simple, safe, and transparent</p>
+        </div>
+        <ol class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+          <li class="list-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="height: 2rem; width: 2rem; background-color: #1c1917; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border-radius: 9999px;">1</div>
+              <h4 class="list-item-title">Browse available pups</h4>
+            </div>
+            <p class="text-sm text-muted" style="margin-top: 0.5rem;">Use search to filter by breed or name. Open any profile to learn more.</p>
+          </li>
+          <li class="list-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="height: 2rem; width: 2rem; background-color: #1c1917; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border-radius: 9999px;">2</div>
+              <h4 class="list-item-title">Submit an inquiry</h4>
+            </div>
+            <p class="text-sm text-muted" style="margin-top: 0.5rem;">Fill out the form with your contact details and preferred puppy.</p>
+          </li>
+          <li class="list-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="height: 2rem; width: 2rem; background-color: #1c1917; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border-radius: 9999px;">3</div>
+              <h4 class="list-item-title">Health & home check</h4>
+            </div>
+            <p class="text-sm text-muted" style="margin-top: 0.5rem;">We coordinate vet checks and answer readiness questions.</p>
+          </li>
+          <li class="list-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="height: 2rem; width: 2rem; background-color: #1c1917; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border-radius: 9999px;">4</div>
+              <h4 class="list-item-title">Meet & adopt</h4>
+            </div>
+            <p class="text-sm text-muted" style="margin-top: 0.5rem;">Schedule a meet‑and‑greet, finalize paperwork, and take your new friend home!</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="help" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Get help</h2>
+          <p>Local shelters, vets, and pet‑supply partners</p>
+        </div>
+        <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <div class="card" style="padding: 1.25rem;">
+            <div class="flex-between">
+              <h4 style="font-weight: 600;">Kingston Animal Shelter</h4>
+              <span class="badge">Shelter</span>
+            </div>
+            <dl class="text-sm" style="margin-top: 0.75rem;">
+              <dt class="text-muted">Phone</dt>
+              <dd style="margin-bottom: 0.25rem;">+1 (876) 555‑1200</dd>
+              <dt class="text-muted">Email</dt>
+              <dd style="margin-bottom: 0.25rem;"><a href="mailto:adopt@kingshelter.org" style="text-decoration: underline;">adopt@kingshelter.org</a></dd>
+              <dt class="text-muted">Website</dt>
+              <dd><a href="https://example.org/shelter" target="_blank" rel="noreferrer" style="text-decoration: underline;">Visit site</a></dd>
+            </dl>
+          </div>
+          <div class="card" style="padding: 1.25rem;">
+            <div class="flex-between">
+              <h4 style="font-weight: 600;">Harbour View Veterinary Clinic</h4>
+              <span class="badge">Vet</span>
+            </div>
+            <dl class="text-sm" style="margin-top: 0.75rem;">
+              <dt class="text-muted">Phone</dt>
+              <dd style="margin-bottom: 0.25rem;">+1 (876) 555‑4433</dd>
+              <dt class="text-muted">Email</dt>
+              <dd style="margin-bottom: 0.25rem;"><a href="mailto:care@harbourvet.com" style="text-decoration: underline;">care@harbourvet.com</a></dd>
+              <dt class="text-muted">Website</dt>
+              <dd><a href="https://example.org/vet" target="_blank" rel="noreferrer" style="text-decoration: underline;">Visit site</a></dd>
+            </dl>
+          </div>
+          <div class="card" style="padding: 1.25rem;">
+            <div class="flex-between">
+              <h4 style="font-weight: 600;">Paws & Provisions</h4>
+              <span class="badge">Pet Food</span>
+            </div>
+            <dl class="text-sm" style="margin-top: 0.75rem;">
+              <dt class="text-muted">Phone</dt>
+              <dd style="margin-bottom: 0.25rem;">+1 (876) 555‑7788</dd>
+              <dt class="text-muted">Email</dt>
+              <dd style="margin-bottom: 0.25rem;"><a href="mailto:orders@pawsprovisions.com" style="text-decoration: underline;">orders@pawsprovisions.com</a></dd>
+              <dt class="text-muted">Website</dt>
+              <dd><a href="https://example.org/food" target="_blank" rel="noreferrer" style="text-decoration: underline;">Visit site</a></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Gallery</h2>
+          <p>See all pups, past and present</p>
+        </div>
+        <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1600&auto=format&fit=crop" alt="Marley" class="card-image" style="height: 100%; aspect-ratio: 1/1; border-radius: 1rem;" />
+          <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?q=80&w=1600&auto=format&fit=crop" alt="Zuri" class="card-image" style="height: 100%; aspect-ratio: 1/1; border-radius: 1rem;" />
+          <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?q=80&w=1600&auto=format&fit=crop" alt="Kobe" class="card-image" style="height: 100%; aspect-ratio: 1/1; border-radius: 1rem;" />
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1600&auto=format&fit=crop" alt="Nala" class="card-image" style="height: 100%; aspect-ratio: 1/1; border-radius: 1rem;" />
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Happy families</h2>
+          <p>Real stories from adopters</p>
+        </div>
+        <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+          <div class="card" style="padding: 1.25rem;">
+            <div class="flex-between">
+              <h4 style="font-weight: 600;">Shanice B.</h4>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            </div>
+            <p class="text-sm" style="margin-top: 0.5rem; color: #525252;">We found our dream pup here. Smooth process, healthy puppy, and great support!</p>
+          </div>
+          <div class="card" style="padding: 1.25rem;">
+            <div class="flex-between">
+              <h4 style="font-weight: 600;">Andre R.</h4>
+              <div class="testimonial-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+            </div>
+            <p class="text-sm" style="margin-top: 0.5rem; color: #525252;">Professional and caring breeders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="info" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Puppy Care 101</h2>
+          <p>Guides to help you prepare, buy responsibly, and care for your pup</p>
+        </div>
+        <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <div class="card" style="padding: 1.5rem;">
+            <h4 style="font-size: 1.125rem; font-weight: 600;">Are you ready to own a dog?</h4>
+            <ul class="text-sm" style="margin-top: 0.75rem; list-style-type: disc; padding-left: 1.25rem; color: #525252;">
+              <li>Budget for food, vet care, grooming, and training.</li>
+              <li>Daily time for walks, play, and enrichment.</li>
+              <li>Pet‑friendly housing and a safe home setup.</li>
+              <li>Commitment for 10–15+ years depending on breed.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding: 1.5rem;">
+            <h4 style="font-size: 1.125rem; font-weight: 600;">Learn more about buying a dog</h4>
+            <ul class="text-sm" style="margin-top: 0.75rem; list-style-type: disc; padding-left: 1.25rem; color: #525252;">
+              <li>Meet the puppy (or video call) and the breeder/guardian.</li>
+              <li>Ask for vaccination and deworming records.</li>
+              <li>Understand contracts, guarantees, and returns.</li>
+              <li>Consider adoption from shelters and rescues.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding: 1.5rem;">
+            <h4 style="font-size: 1.125rem; font-weight: 600;">Caring for your new puppy</h4>
+            <ul class="text-sm" style="margin-top: 0.75rem; list-style-type: disc; padding-left: 1.25rem; color: #525252;">
+              <li>Schedule a vet exam within 72 hours of pickup.</li>
+              <li>Start crate training and a consistent routine.</li>
+              <li>Socialize with people, places, and gentle dogs.</li>
+              <li>Feed a balanced diet and establish potty breaks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact & Inquiry</h2>
+          <p>Have questions? We’re here to help.</p>
+        </div>
+        <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+          <div class="contact-form" style="grid-column: span 2;">
+            <h4 style="font-weight: 600; margin-bottom: 1rem;">Inquiry Form</h4>
+            <p class="text-sm text-muted" style="margin-bottom: 1.5rem;">Note: This is a static HTML representation. The form below is non-functional.</p>
+            <div class="grid-container" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="form-group">
+                <label>Full name</label>
+                <input placeholder="Your name" disabled />
+              </div>
+              <div class="form-group">
+                <label>Email address</label>
+                <input type="email" placeholder="you@example.com" disabled />
+              </div>
+              <div class="form-group">
+                <label>Telephone</label>
+                <input placeholder="+1 (876) 000‑0000" disabled />
+              </div>
+              <div class="form-group">
+                <label>Puppy of interest</label>
+                <select disabled>
+                  <option value="">— Select a puppy —</option>
+                  <option>Marley • Labrador Retriever</option>
+                  <option>Zuri • German Shepherd</option>
+                  <option>Kobe • Golden Retriever</option>
+                  <option>Nala • French Bulldog</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top: 1rem;">
+              <label>Message</label>
+              <textarea placeholder="Tell us about your home, experience, and what you’re looking for" style="min-height: 120px;" disabled></textarea>
+            </div>
+            <button class="button-primary" style="width: 100%; margin-top: 1rem;" disabled>Submit inquiry</button>
+            <p class="text-sm text-muted" style="margin-top: 1rem;">Or reach us directly at <a href="mailto:hello@yourpuppystore.com" style="text-decoration: underline;">hello@yourpuppystore.com</a> or <a href="tel:+18765550000" style="text-decoration: underline;">+1 (876) 555‑0000</a>.</p>
+          </div>
+          <aside class="card" style="padding: 1.5rem;">
+            <h4 style="font-weight: 600;">Reach us directly</h4>
+            <ul class="text-sm" style="margin-top: 0.75rem; list-style: none; padding: 0; space-y: 0.5rem;">
+              <li>
+                <span class="text-muted">Email: </span>
+                <a style="text-decoration: underline;" href="mailto:hello@yourpuppystore.com">hello@yourpuppystore.com</a>
+              </li>
+              <li>
+                <span class="text-muted">Phone: </span>
+                <a style="text-decoration: underline;" href="tel:+18765550000">+1 (876) 555‑0000</a>
+              </li>
+              <li>
+                <span class="text-muted">Hours: </span>
+                Mon–Sat, 10am–6pm
+              </li>
+              <li class="text-muted">
+                We’ll respond within one business day.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="padding: 2rem 1rem; text-align: center; font-size: 0.875rem; color: #737373;">
+      © 2025 Puppy Marketplace. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
